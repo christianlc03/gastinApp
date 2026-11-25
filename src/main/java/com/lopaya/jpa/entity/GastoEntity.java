@@ -21,7 +21,7 @@ public class GastoEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private Integer id;
+    private Integer gastoEntityId;
 
     @Column(name = "titulo")
     private String titulo;
@@ -61,8 +61,8 @@ public class GastoEntity{
     private LocalDateTime creadoEn;
 
     //Constructor para registrar un gasto con datos basicos
-    public GastoEntity(Integer id, String titulo, CategoriaEntity categoriaEntity, BigDecimal cantidadImporte, String establecimiento, String ubicacionNombre, LocalDate fecha, LocalTime hora, String metodoPago, LocalDateTime creadoEn) {
-        this.id = id;
+    public GastoEntity(Integer gastoEntityId, String titulo, CategoriaEntity categoriaEntity, BigDecimal cantidadImporte, String establecimiento, String ubicacionNombre, LocalDate fecha, LocalTime hora, String metodoPago, LocalDateTime creadoEn) {
+        this.gastoEntityId = gastoEntityId;
         this.titulo = titulo;
         this.categoriaEntity = categoriaEntity;
         this.cantidadImporte = cantidadImporte;
@@ -75,8 +75,8 @@ public class GastoEntity{
     }
 
     //Constructor completo
-    public GastoEntity(Integer id, String titulo, CategoriaEntity categoriaEntity, BigDecimal cantidadImporte, String establecimiento, String ubicacionNombre, Double latitud, Double longitud, LocalDate fecha, LocalTime hora, String metodoPago, String descripcion, LocalDateTime creadoEn) {
-        this.id = id;
+    public GastoEntity(Integer gastoEntityId, String titulo, CategoriaEntity categoriaEntity, BigDecimal cantidadImporte, String establecimiento, String ubicacionNombre, Double latitud, Double longitud, LocalDate fecha, LocalTime hora, String metodoPago, String descripcion, LocalDateTime creadoEn) {
+        this.gastoEntityId = gastoEntityId;
         this.titulo = titulo;
         this.categoriaEntity = categoriaEntity;
         this.cantidadImporte = cantidadImporte;
@@ -98,7 +98,7 @@ public class GastoEntity{
     @Override
     public String toString() {
         return "GastoEntity{" +
-                "id=" + id +
+                "id=" + gastoEntityId +
                 ", titulo='" + titulo + '\'' +
                 ", categoriaEntity=" + categoriaEntity +
                 ", cantidadImporte=" + cantidadImporte +

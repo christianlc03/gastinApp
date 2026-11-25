@@ -34,9 +34,9 @@ public class GastoRepositoryImp implements GastoRepository {
     }
 
     @Override
-    public List<Gasto> findByCategoriaEntity(CategoriaEntity categoriaEntity) {
-        List<GastoEntity> listaGastosEntity = em.createQuery("SELECT e FROM GastoEntity e WHERE e.categoriaEntity = : categoriaEntity", GastoEntity.class)
-                .setParameter("categoriaEntity", categoriaEntity)
+    public List<Gasto> findByCategoriaEntity(Integer categoriaId) {
+        List<GastoEntity> listaGastosEntity = em.createQuery("SELECT e FROM GastoEntity e WHERE e.categoriaEntity.id = : categoriaId", GastoEntity.class)
+                .setParameter("categoriaId", categoriaId)
                 .getResultList();
 
         List<Gasto> listaGastos = listaGastosEntity.stream().map(gastoMapper::toDomain).toList();
@@ -56,8 +56,9 @@ public class GastoRepositoryImp implements GastoRepository {
     }
 
     @Override
-    public Gasto save(GastoEntity gastoEntity) {
-        if(gastoEntity.getId() == null){
+    public Gasto save(Gasto gasto) {
+        GastoEntity gastoEntity = gastoMapper.toEntity(gasto);
+        if(gastoEntity.getGastoEntityId() == null){
             em.persist(gastoEntity);
             return gastoMapper.toDomain(gastoEntity);
         }else{

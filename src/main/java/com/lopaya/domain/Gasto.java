@@ -1,10 +1,5 @@
 package com.lopaya.domain;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -13,7 +8,7 @@ import java.util.Objects;
 
 public class Gasto {
 
-    private Integer id;
+    private Integer gastoId;
     private String titulo;
     private Integer categoriaId;
     private BigDecimal cantidadImporte;
@@ -30,8 +25,8 @@ public class Gasto {
     public Gasto(){};
 
     //Constructor para registrar un gasto con datos basicos
-    public Gasto(Integer id, String titulo, Integer categoriaId, BigDecimal cantidadImporte, String establecimiento, String ubicacionNombre, LocalDate fecha, LocalTime hora, String metodoPago, LocalDateTime creadoEn) {
-        this.id = id;
+    public Gasto(Integer gastoId, String titulo, Integer categoriaId, BigDecimal cantidadImporte, String establecimiento, String ubicacionNombre, LocalDate fecha, LocalTime hora, String metodoPago, LocalDateTime creadoEn) {
+        this.gastoId = gastoId;
         this.titulo = titulo;
         this.categoriaId = categoriaId;
         this.cantidadImporte = cantidadImporte;
@@ -44,8 +39,8 @@ public class Gasto {
     }
 
     //Constructor completo
-    public Gasto(Integer id, String titulo, Integer categoriaId, BigDecimal cantidadImporte, String establecimiento, String ubicacionNombre, Double latitud, Double longitud, LocalDate fecha, LocalTime hora, String metodoPago, String descripcion, LocalDateTime creadoEn) {
-        this.id = id;
+    public Gasto(Integer gastoId, String titulo, Integer categoriaId, BigDecimal cantidadImporte, String establecimiento, String ubicacionNombre, Double latitud, Double longitud, LocalDate fecha, LocalTime hora, String metodoPago, String descripcion, LocalDateTime creadoEn) {
+        this.gastoId = gastoId;
         this.titulo = titulo;
         this.categoriaId = categoriaId;
         this.cantidadImporte = cantidadImporte;
@@ -60,12 +55,12 @@ public class Gasto {
         this.creadoEn = creadoEn;
     }
 
-    public Integer getId() {
-        return id;
+    public Integer getGastoId() {
+        return gastoId;
     }
 
-    public void setId(Integer id) {
-        this.id = id;
+    public void setGastoId(Integer gastoId) {
+        this.gastoId = gastoId;
     }
 
     public String getTitulo() {
@@ -168,18 +163,18 @@ public class Gasto {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Gasto gasto = (Gasto) o;
-        return Objects.equals(id, gasto.id);
+        return Objects.equals(gastoId, gasto.gastoId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(id);
+        return Objects.hashCode(gastoId);
     }
 
     @Override
     public String toString() {
         return "Gasto{" +
-                "id=" + id +
+                "id=" + gastoId +
                 ", titulo='" + titulo + '\'' +
                 ", categoriaId=" + categoriaId +
                 ", cantidadImporte=" + cantidadImporte +

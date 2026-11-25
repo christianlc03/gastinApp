@@ -8,10 +8,10 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface GastoMapper {
 
-    @Mapping(source = "gastoEntity.id", target="gastoId")
+    @Mapping(source = "gastoEntityId", target="gastoId")
     Gasto toDomain(GastoEntity gastoEntity);
 
-    @Mapping(source = "gastoId", target = "gastoEntity.id")
+    @Mapping(source = "gastoId", target = "gastoEntityId")
     GastoEntity toEntity(Gasto gasto);
 
 }

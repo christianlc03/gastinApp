@@ -7,15 +7,15 @@ import org.springframework.data.repository.Repository;
 
 import java.util.List;
 
-public interface GastoRepository extends Repository<GastoEntity, Integer> {
+public interface GastoRepository{
 
     List<Gasto> all();
     
-    List<Gasto> findByCategoriaEntity(CategoriaEntity categoriaEntity);
+    List<Gasto> findByCategoriaEntity(Integer categoriaId);
 
     Gasto findById(Integer gastoId);
 
-    Gasto save(GastoEntity gastoEntity);
+    Gasto save(Gasto gasto);
 
     Gasto deleteById(GastoEntity gastoEntity);
 }

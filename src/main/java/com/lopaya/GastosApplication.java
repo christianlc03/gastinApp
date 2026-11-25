@@ -1,17 +1,7 @@
-package com.lopaya.gastos;
+package com.lopaya;
 
-import com.lopaya.domain.Gasto;
-import com.lopaya.domain.repository.GastoRepository;
-import com.lopaya.jpa.entity.CategoriaEntity;
-import com.lopaya.jpa.entity.GastoEntity;
-import com.lopaya.jpa.repository.GastoRepositoryImp;
-import org.apache.catalina.core.ApplicationContext;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @SpringBootApplication
 public class GastosApplication {
