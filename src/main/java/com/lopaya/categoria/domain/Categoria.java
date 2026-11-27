@@ -1,21 +1,21 @@
-package com.lopaya.domain;
+package com.lopaya.categoria.domain;
 
 import java.util.Objects;
 
 public class Categoria {
 
-    private Integer id;
+    private Integer categoriaId;
     private String nombre;
     private String color;
 
-    public Categoria(Integer id, String nombre, String color) {
-        this.id = id;
+    public Categoria(Integer categoriaId, String nombre, String color) {
+        this.categoriaId = categoriaId;
         this.nombre = nombre;
         this.color = color;
     }
 
-    public Integer getId() {
-        return id;
+    public Integer getCategoriaId() {
+        return categoriaId;
     }
 
     public String getNombre() {
@@ -38,11 +38,11 @@ public class Categoria {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Categoria categoria = (Categoria) o;
-        return Objects.equals(id, categoria.id);
+        return Objects.equals(categoriaId, categoria.categoriaId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(id);
+        return Objects.hashCode(categoriaId);
     }
 }

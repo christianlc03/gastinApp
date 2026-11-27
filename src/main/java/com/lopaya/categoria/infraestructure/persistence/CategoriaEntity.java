@@ -1,4 +1,4 @@
-package com.lopaya.jpa.entity;
+package com.lopaya.categoria.infraestructure.persistence;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -13,7 +13,7 @@ public class CategoriaEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
-    private Integer id;
+    private Integer categoriaEntityId;
 
     @Column(name = "nombre")
     private String nombre;
@@ -21,14 +21,14 @@ public class CategoriaEntity {
     @Column(name = "color")
     private String color;
 
-    public CategoriaEntity(Integer id, String nombre, String color) {
-        this.id = id;
+    public CategoriaEntity(Integer categoriaEntityId, String nombre, String color) {
+        this.categoriaEntityId = categoriaEntityId;
         this.nombre = nombre;
         this.color = color;
     }
 
-    public CategoriaEntity(Integer id) {
-        this.id = id;
+    public CategoriaEntity(Integer categoriaEntityId) {
+        this.categoriaEntityId = categoriaEntityId;
     }
 
     public CategoriaEntity() {

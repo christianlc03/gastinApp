@@ -1,13 +1,15 @@
-package com.lopaya.app;
+package com.lopaya.gasto.application;
 
-import com.lopaya.domain.Gasto;
-import com.lopaya.domain.repository.GastoRepository;
-import com.lopaya.domain.service.GastoService;
-import com.lopaya.jpa.mapper.GastoMapper;
-import com.lopaya.jpa.repository.GastoRepositoryImp;
+import com.lopaya.gasto.domain.Gasto;
+import com.lopaya.gasto.domain.GastoRepository;
+import com.lopaya.gasto.domain.GastoService;
+import com.lopaya.gasto.domain.exception.GastoNoEncontradoException;
+import com.lopaya.gasto.infraestructure.persistence.GastoMapper;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class GastoServiceImp implements GastoService {
 
    private final GastoRepository gastoRepository;
@@ -30,7 +32,7 @@ public class GastoServiceImp implements GastoService {
 
     @Override
     public Gasto buscarPorId(Integer id) {
-       return gastoRepository.findById(id);
+       return gastoRepository.findById(id).orElseThrow(() -> new GastoNoEncontradoException(id));
     }
 
     @Override

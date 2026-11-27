@@ -1,4 +1,4 @@
-package com.lopaya.domain;
+package com.lopaya.gasto.domain;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

@@ -1,10 +1,8 @@
-package com.lopaya.jpa.entity;
+package com.lopaya.gasto.infraestructure.persistence;
 
-import com.lopaya.domain.Categoria;
+import com.lopaya.categoria.infraestructure.persistence.CategoriaEntity;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;

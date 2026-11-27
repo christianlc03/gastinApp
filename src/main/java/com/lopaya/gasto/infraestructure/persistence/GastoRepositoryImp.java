@@ -1,15 +1,13 @@
-package com.lopaya.jpa.repository;
+package com.lopaya.gasto.infraestructure.persistence;
 
-import com.lopaya.domain.Gasto;
-import com.lopaya.domain.repository.GastoRepository;
-import com.lopaya.jpa.entity.CategoriaEntity;
-import com.lopaya.jpa.entity.GastoEntity;
-import com.lopaya.jpa.mapper.GastoMapper;
+import com.lopaya.gasto.domain.Gasto;
+import com.lopaya.gasto.domain.GastoRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class GastoRepositoryImp implements GastoRepository {
@@ -45,14 +43,14 @@ public class GastoRepositoryImp implements GastoRepository {
     }
 
     @Override
-    public Gasto findById(Integer gastoId) {
+    public Optional<Gasto> findById(Integer gastoId) {
         //Para buscar por clave primario no hace falta crear la query,
         // JPA tiene em.find que devuelve el null si no existe.
         GastoEntity gastoEntity = em.find(GastoEntity.class, gastoId);
 
         Gasto gasto = gastoMapper.toDomain(gastoEntity);
 
-        return gasto;
+        return Optional.ofNullable(gasto);
     }
 
     @Override

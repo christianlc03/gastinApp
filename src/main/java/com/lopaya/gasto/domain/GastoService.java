@@ -1,6 +1,4 @@
-package com.lopaya.domain.service;
-
-import com.lopaya.domain.Gasto;
+package com.lopaya.gasto.domain;
 
 import java.util.List;
 
